@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 
-from app import __version__
+from sdc import __version__
 
 
 def test_health_returns_ok(client: TestClient) -> None:

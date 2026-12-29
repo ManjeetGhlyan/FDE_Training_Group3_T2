@@ -1,10 +1,15 @@
+import { BreakQueue } from './components/BreakQueue'
 import { HealthStatus } from './components/HealthStatus'
 
 function App() {
   return (
     <main className="app">
-      <h1>App</h1>
-      <HealthStatus />
+      <header>
+        <h1>Settlement Desk Copilot</h1>
+        <p className="muted">Northbridge ops console · synthetic data only</p>
+        <HealthStatus />
+      </header>
+      <BreakQueue />
     </main>
   )
 }

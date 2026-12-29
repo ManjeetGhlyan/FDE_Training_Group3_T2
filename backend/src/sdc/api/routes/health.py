@@ -3,7 +3,7 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
 
-from app import __version__
+from sdc import __version__
 
 router = APIRouter()
 
