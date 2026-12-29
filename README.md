@@ -2,6 +2,8 @@
 
 Full-stack skeleton: **Python (FastAPI) backend** + **React (Vite + TypeScript) frontend**.
 
+This repository is used by Group 2 for the FDE training program.
+
 ```
 backend/            Python service managed by uv
   src/app/
@@ -36,7 +38,7 @@ make dev-frontend   # http://localhost:5173  (proxies /api to the backend)
 | Typecheck |                                  | `npm run typecheck`            |
 | Test      | `uv run pytest`                  | `npm test` / `npm run test:watch` (Vitest) |
 
-`make check` runs everything.
+`make check` runs all of the above.
 
 ## Adding things
 - **Backend dependency:** `cd backend && uv add <pkg>` (dev-only: `uv add --dev <pkg>`)
