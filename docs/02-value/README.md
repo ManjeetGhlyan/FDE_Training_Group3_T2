@@ -67,6 +67,16 @@ still approving. Anything wider waits for pilot evidence.
 Draft for the Day 3 Try it 1 and Try it 2 tasks. Every input keeps its S, M or A marker. The ticket-data
 baseline check is still to come, so **nothing here is measured yet**.
 
+### Why map the process
+
+| Map | What it is | What it shows | Where it is below |
+|-----|------------|---------------|-------------------|
+| **As-is** | How the work really happens today, step by step, in the analysts' own words | Where time and errors pile up | [As-is map](#as-is-map-handling-a-break-today) and [Mark the map](#mark-the-map) |
+| **To-be** | How it works with the change, with a person still in the right places | What changes, and what does not | [To-be map](#to-be-map-the-option-we-lean-towards) |
+| **The gap** | The difference between the two | The value story, the list of what must be built, and the ROI inputs | [The gap](#the-gap-as-is-vs-to-be) |
+
+Rule from the deck: draw the work the way analysts do it, then mark where time and handoffs pile up.
+
 ### As-is map: handling a break today
 
 Three swimlanes: the analyst, the internal checkers, and the outside parties. ⏱ marks time, ⌛ marks
@@ -78,8 +88,8 @@ flowchart LR
     A1["1 · Break flagged<br/>~1,200/day (S, ops dashboard)"]
     A2["2 · Read the SOP<br/>40+ pages; 'three versions,<br/>two out of date' (S, ops lead)"]
     A3["3 · Check records<br/>4 screens + 2 inboxes (S, ops lead)"]
-    A4["4 · Draft counterparty email"]
-    A6["6 · Resolve and close<br/>⏱ ~22 min mean (S, ticket report)<br/>⏱ ~12 min hands-on in one case (S)"]
+    A4["4 · Email the counterparty<br/>draft, four-eyes check, send"]
+    A6["5 · Resolve or escalate<br/>⏱ ~22 min mean (S, ticket report)<br/>⏱ ~12 min hands-on in one case (S)"]
   end
   subgraph CHK["Internal checkers"]
     B1["Senior analyst<br/>asked when the SOP is unclear (S)"]
@@ -87,7 +97,7 @@ flowchart LR
     B3["Escalation: senior or compliance<br/>~35% of breaks (S, ticket tags)"]
   end
   subgraph EXT["Outside the desk"]
-    C1["5 · Counterparty replies<br/>⌛ up to half a day (S, sponsor)"]
+    C1["Counterparty replies<br/>⌛ up to half a day (S, sponsor)"]
     C2["Static data team<br/>SSI fixes in a weekly batch ⌛ (S)"]
     C3["Settlement Core<br/>one file 18:00 IST; miss = T+1 (S)"]
   end
@@ -102,8 +112,28 @@ flowchart LR
   A6 --> C3
 ```
 
+### Mark the map
+
+The deck's five steps with what to mark at each one, and the source of each mark.
+
+| # | Step | What happens today | What to mark | Source | Marker |
+|---|------|--------------------|--------------|--------|--------|
+| 1 | **Break flagged** | Records disagree (trade capture, confirmation, SSI) and a ticket enters the morning exception queue | About **1,200 a day**; mix: SSI 28%, allocation 20%, price/qty 17%, unmatched confirmation 15%, insufficient securities 11%, corporate action 9% | Ops dashboard; deck break-type mix | S |
+| 2 | **Read the SOP** | Analyst looks up the SOP for the break type on the ops wiki; often asks a senior instead | **40+ pages** of guidance; "three versions, two of them out of date"; knowledge with about 5 people; new joiners about **3 months** to independence | Ops wiki, email, ops lead interview | S |
+| 3 | **Check records** | Compare the booking, the confirmation PDF, the SSI record and earlier counterparty emails | **4 screens and 2 inboxes**; SSI records can be stale until the **weekly** static data fix | Systems inventory, ops lead interview | S |
+| 4 | **Email the counterparty** | Draft the message, get a **four-eyes** check, send, then wait for a reply | Wait of **up to half a day**; in one case **12 min hands-on, about 3 h elapsed** | Interview notes (sponsor, ops lead) | S |
+| 5 | **Resolve or escalate** | Correct and resubmit in the **18:00 IST** Settlement Core file, or escalate | About **35%** escalate; about **6%** still open after T+2; mean about **22 min** per break (hands-on or elapsed unknown) | Ticket tags, ageing report, ticket report | S |
+
+**Mark legend:** ⏱ time spent · ⌛ waiting on someone else · ⇄ handoff between people or teams.
+
+| Mark type | Where on the map | Count |
+|-----------|------------------|------:|
+| ⏱ Time | Steps 2, 3, 4 (hands-on effort) | 3 |
+| ⌛ Wait | Counterparty reply (step 4); static data weekly fix (step 3); 18:00 cut-off (step 5) | 3 |
+| ⇄ Handoff | Senior (step 2), static data (step 3), four-eyes (step 4), escalation (step 5) | 4 |
+
 **Where time and risk pile up:**
-- **Chasing (steps 3 and 5).** "Most of the day is chasing" (S). The sponsor's worked case was
+- **Chasing (steps 3 and 4).** "Most of the day is chasing" (S). The sponsor's worked case was
   "ten minutes to fix, the rest of the day waiting" (S).
 - **SOP lookup (step 2).** Out-of-date versions push analysts to ask seniors, so knowledge sits with
   about 5 people and new joiners take about 3 months to work alone (S).
@@ -113,8 +143,18 @@ flowchart LR
 
 ### To-be map: the option we lean towards
 
-The deck's three options are A (knowledge-base copilot), B (deterministic workflow) and C (agent with
-an approval gate). For the two in-scope break types we **lean towards B with A's cited SOP answers**:
+The to-be map depends on the option. Day 5 compares all three in the options trade-off matrix (1.8).
+
+| Option | What changes on the map | Stays human | Fit for our slice (SSI, price/qty) |
+|--------|-------------------------|-------------|------------------------------------|
+| **A. Knowledge-base copilot** | Analyst asks; answers cite the SOPs (step 2 changes) | Every action | Fixes the SOP problem, but steps 3 and 4 stay manual, so it saves the least time |
+| **B. Deterministic workflow** | Fixed steps; a language model classifies and drafts (steps 2–4 change) | Approval and exceptions | **Good fit.** Both types follow an SOP; predictable steps rebuild the trust lost with the RPA bot |
+| **C. Agent with approval gate** | The agent picks its tools and steps | Approval of each action | More flexible than these two routine types need; harder to evidence for compliance and audit |
+
+**Where a person must stay (Day 3 Quiz 3):** at approval of **any outbound message or write**. Not
+at every SOP lookup, and not only when the model reports low confidence.
+
+For the two in-scope break types we **lean towards B with A's cited SOP answers**:
 fixed steps, a language model that classifies the break and drafts the message, and SOP answers
 that cite their section. Reasons: compliance wants proposals and never actions, both in-scope
 types follow an SOP, and the RPA failure means analysts trust predictable steps more. Day 5
@@ -157,6 +197,30 @@ cited. **What stays the same:** a person approves every message and every SSI ch
 map). The tool never writes to Settlement Core or the SSI database. The 18:00 batch and the static
 data team's weekly fix are unchanged. Insufficient securities, corporate actions, allocation and
 unmatched confirmations stay fully manual.
+
+### The gap: as-is vs to-be
+
+The gap is the value story and the build list. Each row feeds a line of the ROI model below.
+
+| # | Step | As-is | To-be | What must be built | ROI input it feeds |
+|---|------|-------|-------|--------------------|--------------------|
+| 1 | Break flagged | Analyst triages from the queue | Break is classified on arrival (type, next step) | Break classifier; triage on the golden set | Coverage (80%, A); triage accuracy ≥92% |
+| 2 | Read the SOP | 40+ pages, out-of-date versions, ask a senior | The correct SOP section is cited with the proposal | SOP ingest and cited retrieval; SOP owner keeps versions current | Minutes saved; fewer escalations |
+| 3 | Check records | 4 screens, 2 inboxes | One view of trade, confirmation and SSI records, each fact with its source | **Read-only** lookups to trade capture, confirmation platform, SSI database | Minutes saved (22 → 11.6 in-scope) |
+| 4 | Email the counterparty | Analyst drafts; second analyst checks | Draft prepared; analyst approves; second approver for payment-detail changes | Draft generation; approval gate; audit log; kill switch | Review time (9 min, A); unapproved writes = 0 |
+| 5 | Resolve or escalate | Manual resubmission in the 18:00 file; 35% escalate | **Unchanged** file and cut-off; faster gathering leaves more breaks fixed before 18:00 | Nothing in Settlement Core (out of scope) | Breaks open after T+2 (upside, not in base case) |
+
+**Not closed by this gap (stays as-is):** the counterparty's reply time, the static data team's
+weekly SSI batch, and the 18:00 batch. These waits drive elapsed time and fails, so the pilot will
+reduce **effort** more than **elapsed time**. See the sensitivity line.
+
+### Try it 1 checklist
+- [x] Five as-is steps drawn in three swimlanes (analyst, internal checkers, outside the desk)
+- [x] Time, waits and handoffs marked
+- [x] Every mark has a source and an S, M or A marker
+- [x] Option we lean towards chosen (B, with A's cited SOP answers)
+- [x] To-be map redrawn with each human approval shown (✅)
+- [ ] As-is steps walked through with Meera Iyer (ops lead) to confirm
 
 ### Value narrative (one page, one minute)
 
